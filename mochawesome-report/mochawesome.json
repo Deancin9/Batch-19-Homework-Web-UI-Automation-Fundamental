@@ -1,0 +1,234 @@
+{
+  "stats": {
+    "suites": 2,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-23T10:57:35.088Z",
+    "end": "2026-12-23T10:57:47.626Z",
+    "duration": 12538,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "b4fc8ffd-5dda-493b-95d0-6606bc9f40ca",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "16edf6dc-5dca-499b-9224-b7b488ba21e4",
+          "title": "Fitur Add User",
+          "fullFile": "C:\\Users\\VICTUS\\Desktop\\Bootcamp QA Engineer\\Batch 19\\Web UI Automation Fundamental\\test\\addUser.test.js",
+          "file": "\\test\\addUser.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Fitur Add User\"",
+              "fullTitle": "Fitur Add User \"before all\" hook in \"Fitur Add User\"",
+              "timedOut": false,
+              "duration": 578,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await h.buatDriver();",
+              "err": {},
+              "uuid": "463b08db-952d-48be-9e6f-ba54e8850846",
+              "parentUUID": "16edf6dc-5dca-499b-9224-b7b488ba21e4",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Fitur Add User\"",
+              "fullTitle": "Fitur Add User \"after all\" hook in \"Fitur Add User\"",
+              "timedOut": false,
+              "duration": 56,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "45b83444-bbc0-42b5-ba29-81ffb86023b5",
+              "parentUUID": "16edf6dc-5dca-499b-9224-b7b488ba21e4",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "berhasil menambah user baru",
+              "fullTitle": "Fitur Add User berhasil menambah user baru",
+              "timedOut": false,
+              "duration": 5868,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const huruf = \"abcdefghijklmnopqrstuvwxyz\";\nconst acak = Array.from({ length: 6 }, () => huruf[Math.floor(Math.random() * 26)]);\nconst nama = \"QA\" + acak.join(\"\");\nconst umur = 25;\nawait h.bukaDenganLogin(driver, \"/add\");\nconst inputNama = await driver.wait(until.elementLocated(FORM.name), 30000);\nawait inputNama.sendKeys(nama);\nawait driver.findElement(FORM.age).sendKeys(String(umur));\nconst tombol = await driver.findElement(FORM.submit);\nawait driver.wait(until.elementIsEnabled(tombol), 10000);\nawait tombol.click();\n\nconst pesan = await driver.wait(async () => {\n  const toast = await driver.findElements(h.LOGIN.toast);\n  return toast.length ? await toast[0].getText() : \"\";\n}, 30000);\nconsole.log(\"      Notifikasi:\", pesan);\n\n  \nconst { status, users } = await h.ambilUsersViaApi();\nassert.strictEqual(status, 200);\nconst userBaru = users.find((u) => u.username === nama);\nassert.ok(userBaru, \"User tidak tersimpan. Notifikasi: \" + pesan);\nassert.strictEqual(Number(userBaru.age), umur);\n\n  \nawait driver.findElement(FORM.list).click();\nconst body = await driver.findElement(By.css(\"body\"));\nawait driver.wait(until.elementTextContains(body, nama), 30000);\nassert.ok((await body.getText()).includes(nama));",
+              "err": {},
+              "uuid": "641805d4-548f-49fc-9a60-e859986a8870",
+              "parentUUID": "16edf6dc-5dca-499b-9224-b7b488ba21e4",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "641805d4-548f-49fc-9a60-e859986a8870"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5868,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 90000
+        },
+        {
+          "uuid": "4af725ab-864d-4f4c-b948-dd96bef0cf31",
+          "title": "Fitur Login",
+          "fullFile": "C:\\Users\\VICTUS\\Desktop\\Bootcamp QA Engineer\\Batch 19\\Web UI Automation Fundamental\\test\\login.test.js",
+          "file": "\\test\\login.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before each\" hook in \"Fitur Login\"",
+              "fullTitle": "Fitur Login \"before each\" hook in \"Fitur Login\"",
+              "timedOut": false,
+              "duration": 483,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await h.buatDriver();",
+              "err": {},
+              "uuid": "5489d43b-c90c-4af3-bdc4-c059afde8fc5",
+              "parentUUID": "4af725ab-864d-4f4c-b948-dd96bef0cf31",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after each\" hook in \"Fitur Login\"",
+              "fullTitle": "Fitur Login \"after each\" hook in \"Fitur Login\"",
+              "timedOut": false,
+              "duration": 124,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "a798f4bb-7e88-4003-93b3-08e19adc31dd",
+              "parentUUID": "4af725ab-864d-4f4c-b948-dd96bef0cf31",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "berhasil login dengan data valid",
+              "fullTitle": "Fitur Login berhasil login dengan data valid",
+              "timedOut": false,
+              "duration": 2310,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await h.bukaDenganLogin(driver, \"/add\");\nconst token = await driver.executeScript(\"return localStorage.getItem('token')\");\nassert.ok(token, \"Token tidak tersimpan, login gagal\");\nconst judul = await driver.wait(until.elementLocated(By.id(\"add-user-title\")), 30000);\nassert.strictEqual(await judul.getText(), \"Add Users\");",
+              "err": {},
+              "uuid": "e2709679-adcc-443e-badb-82b73086581e",
+              "parentUUID": "4af725ab-864d-4f4c-b948-dd96bef0cf31",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "gagal login dengan password salah",
+              "fullTitle": "Fitur Login gagal login dengan password salah",
+              "timedOut": false,
+              "duration": 2589,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(h.BASE_URL);\nawait driver.wait(until.elementLocated(h.LOGIN.button), 60000);\nawait h.isiLogin(driver, h.USER.username, \"passwordsalah\");\nconst toast = await driver.wait(until.elementLocated(h.LOGIN.toast), 30000);\nawait driver.wait(until.elementTextContains(toast, \"Invalid\"), 10000);\nassert.strictEqual(await toast.getText(), \"Invalid username or password!\");\nassert.strictEqual(await h.formLoginTampil(driver), true);",
+              "err": {},
+              "uuid": "8a7ae672-247b-4a69-b1b8-0d55469b04fa",
+              "parentUUID": "4af725ab-864d-4f4c-b948-dd96bef0cf31",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e2709679-adcc-443e-badb-82b73086581e",
+            "8a7ae672-247b-4a69-b1b8-0d55469b04fa"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 4899,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 90000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 90000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "12.0.3"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}

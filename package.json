@@ -1,0 +1,16 @@
+{
+  "name": "tugas-web-ui-automation",
+  "version": "1.0.0",
+  "description": "Automation login dan add user - belajar-bareng",
+  "scripts": {
+    "test": "mocha test --timeout 90000",
+    "report-mochawesome": "mocha test --timeout 90000 --reporter mochawesome"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.55.0"
+  },
+  "devDependencies": {
+    "mocha": "^12.0.3",
+    "mochawesome": "^8.1.1"
+  }
+}
